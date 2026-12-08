@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h4">Customers</h1><a class="btn btn-teal" href="{{ url_for('customers.save') }}">Add customer</a></div>
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Search name or phone"><button class="btn btn-outline-secondary">Search</button></form>
+<div class="panel table-responsive"><table class="table align-middle">
+<tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Registered</th><th></th></tr>
+{% for c in page.items %}
+<tr><td>{{ c.id }}</td><td>{{ c.name }}{% if c.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</td><td>{{ c.phone }}</td><td>{{ c.email or "" }}</td><td>{{ c.address or "" }}</td><td>{{ c.registration_date }}</td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('customers.save', customer_id=c.id) }}">Edit</a>
+{% if current_user.role == "admin" %}<form class="d-inline" method="post" action="{{ url_for('customers.delete', customer_id=c.id) }}" onsubmit="return confirm('Delete this customer?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No customers found.</td></tr>{% endfor %}
+</table></div>
+{% if page.has_prev %}<a href="{{ url_for('customers.index', page=page.prev_num, q=q) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a class="ms-3" href="{{ url_for('customers.index', page=page.next_num, q=q) }}">Next</a>{% endif %}
+{% endblock %}

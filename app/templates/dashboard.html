@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">Dashboard</h1>
+<div class="row g-3 my-2">{% for label, value in stats.items() %}<div class="col-md-4"><div class="panel"><div>{{ label }}</div><div class="display-6">{{ value }}</div></div></div>{% endfor %}</div>
+<div class="panel"><h2 class="h6">Recently added customers</h2>
+{% for c in recent %}<div>{{ c.name }}{% if c.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</div>{% else %}<div>No customers yet. Add one from the Customers page.</div>{% endfor %}
+</div>
+{% endblock %}
