@@ -12,7 +12,7 @@ bp = Blueprint("auth", __name__)
 def login():
     form = LoginForm()
     if form.validate_on_submit():
-        user = User.query.filter_by(username=form.username.data).first()
+        user = User.query.filter(db.func.lower(User.username) == form.username.data.strip().lower()).first()
         if user and user.check_password(form.password.data) and login_user(user):
             session.permanent = True
             return redirect(url_for("dashboard.index"))

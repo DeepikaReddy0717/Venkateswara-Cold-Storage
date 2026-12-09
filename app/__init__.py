@@ -1,5 +1,7 @@
 import logging
 
+from pathlib import Path
+
 import click
 from flask import Flask, render_template
 from sqlalchemy.exc import SQLAlchemyError
@@ -44,10 +46,19 @@ def create_app(overrides=None):
     def create_user(username, full_name, role, password):
         if len(password) < 8:
             raise click.BadParameter("Password needs at least 8 characters")
-        user = User(username=username, full_name=full_name, role=role)
+        user = User(username=username.lower(), full_name=full_name, role=role)
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
         click.echo("User created")
+
+    @app.cli.command("init-db")
+    def init_db():
+        script = Path(__file__).resolve().parent.parent / "database" / "schema_postgres.sql"
+        with db.engine.begin() as connection:
+            for statement in script.read_text().split(";"):
+                if statement.strip():
+                    connection.exec_driver_sql(statement)
+        click.echo("Database tables created")
 
     return app

@@ -2,25 +2,22 @@
 
 Consultancy project for M/s. Venkateswara Earth Movers, Dachepalli (KLEF).
 
-Working scope: login, logout, password change, admin and staff roles, customer add, edit, delete and search, dashboard, categories, products, storage rooms, pricing, bookings, inventory, temperature, billing, reports, dashboard charts, customer history, staff management by admin.
+Stack: Flask, Flask-SQLAlchemy, Flask-Login, PostgreSQL, Bootstrap 5, Chart.js.
 
-Not yet done: final design, migrations, full testing, deployment, consultancy documents.
+Modules: login and roles, staff management, customers, categories, products, storage rooms, pricing, bookings, inventory, temperature (manual readings), billing and payments, reports, dashboard.
 
-## Run on Windows (Command Prompt)
+Not yet done: full evaluation testing, public deployment, consultancy documents.
 
-    mysql -u root -p -e "source database/schema.sql"
+## Run
+
     py -m venv .venv
     .venv\Scripts\activate
     pip install -r requirements.txt
     copy .env.example .env
+    flask --app wsgi init-db
     flask --app wsgi create-user admin "Administrator" --role admin
     flask --app wsgi run
 
-Before creating the user, create the MySQL account and set SECRET_KEY and DATABASE_URL in .env.
+Set SECRET_KEY and DATABASE_URL in .env first. Tests: python -m pytest
 
-    CREATE USER 'cold_app'@'localhost' IDENTIFIED BY 'your-password';
-    GRANT SELECT, INSERT, UPDATE, DELETE ON cold_storage.* TO 'cold_app'@'localhost';
-
-## Test
-
-    python -m pytest
+database/schema_postgres.sql is the schema in use. database/schema.sql is the earlier MySQL version and is not used.

@@ -15,7 +15,7 @@ def index():
     q = request.args.get("q", "").strip()
     query = Customer.query
     if q:
-        query = query.filter(db.or_(Customer.name.contains(q, autoescape=True), Customer.phone.contains(q, autoescape=True)))
+        query = query.filter(db.or_(Customer.name.icontains(q, autoescape=True), Customer.phone.icontains(q, autoescape=True)))
     page = query.order_by(Customer.name).paginate(per_page=20, error_out=False)
     return render_template("customers.html", page=page, q=q)
 
