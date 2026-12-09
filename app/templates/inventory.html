@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">Inventory</h1>
+{% for name, qty in low %}<div class="alert alert-warning">Low stock: {{ name }} has {{ qty }} t</div>{% endfor %}
+<form method="post" class="panel mb-3 row g-2 mx-0">
+{{ form.csrf_token }}
+{% for f in form if f.name != "csrf_token" %}<div class="col-md-3">{{ f.label(class="form-label") }}{{ f(class="form-control") }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+<div class="col-12"><button class="btn btn-teal">Record movement</button></div>
+</form>
+<div class="row g-3 mb-3">{% for title, totals in [("By product", products), ("By storage room", rooms)] %}<div class="col-md-6"><div class="panel"><h2 class="h6">{{ title }}</h2>{% for name, qty in totals.items() %}<div>{{ name }}: {{ qty }} t</div>{% else %}<div>No stock yet.</div>{% endfor %}</div></div>{% endfor %}</div>
+<input class="form-control mb-3" placeholder="Search stock and history" oninput="for (const r of document.querySelectorAll('tbody tr')) r.hidden = !r.textContent.toLowerCase().includes(this.value.toLowerCase())">
+<div class="panel table-responsive mb-3"><h2 class="h6">Current stock</h2><table class="table"><thead><tr><th>Booking</th><th>Customer</th><th>Product</th><th>Room</th><th>Tonnes</th></tr></thead><tbody>
+{% for s in stocks %}<tr><td>{{ s.item.booking_id }}</td><td>{{ s.item.booking.customer.name }}</td><td>{{ s.item.product.name }}</td><td>{{ s.item.booking.room.name }}</td><td>{{ s.quantity }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="panel table-responsive"><h2 class="h6">Last 100 movements</h2><table class="table"><thead><tr><th>Date</th><th>Booking</th><th>Product</th><th>Movement</th><th>Tonnes</th><th>By</th><th>Note</th></tr></thead><tbody>
+{% for m in history %}<tr><td>{{ m.created_at.strftime("%d-%m-%Y %H:%M") }}</td><td>{{ m.inventory.item.booking_id }}</td><td>{{ m.inventory.item.product.name }}</td><td>{{ m.txn_type }}</td><td>{{ m.quantity }}</td><td>{{ m.user.full_name }}</td><td>{{ m.note or "" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

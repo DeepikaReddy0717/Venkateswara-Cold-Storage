@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h4">{{ title }}</h1><a class="btn btn-teal" href="{{ url_for('catalog.save', kind=kind) }}">Add {{ singular }}</a></div>
+<input class="form-control mb-3" placeholder="Search" oninput="for (const r of document.querySelectorAll('tbody tr')) r.hidden = !r.textContent.toLowerCase().includes(this.value.toLowerCase())">
+<div class="panel table-responsive"><table class="table align-middle">
+<thead><tr><th>ID</th><th>Name</th>{% if kind == "products" %}<th>Category</th><th>Temperature °C</th>{% elif kind == "pricing" %}<th>Charged</th><th>Rate ₹</th>{% elif kind == "rooms" %}<th>Total t</th><th>Occupied t</th><th>Available t</th><th>Status</th>{% endif %}<th></th></tr></thead>
+<tbody>
+{% for i in items %}
+<tr><td>{{ i.id }}</td><td>{{ i.name }}{% if i.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</td>
+{% if kind == "products" %}<td>{{ i.category.name }}</td><td>{{ i.min_temp if i.min_temp is not none else "Any" }} to {{ i.max_temp if i.max_temp is not none else "Any" }}</td>
+{% elif kind == "pricing" %}<td>{{ i.basis.replace("_", " ") }}</td><td>{{ i.rate }}</td>
+{% elif kind == "rooms" %}<td>{{ i.total_capacity }}</td><td>{{ used.get(i.id, 0) }}</td><td>{{ i.total_capacity - used.get(i.id, 0) }}</td><td><span class="pill pill-{{ i.status }}">{{ i.status }}</span></td>{% endif %}
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('catalog.save', kind=kind, item_id=i.id) }}">Edit</a>
+{% if current_user.role == "admin" %}<form class="d-inline" method="post" action="{{ url_for('catalog.delete', kind=kind, item_id=i.id) }}" onsubmit="return confirm('Delete this record?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Nothing added yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

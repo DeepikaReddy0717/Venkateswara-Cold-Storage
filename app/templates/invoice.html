@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel mb-3">
+{% if invoice.booking.customer.is_demo %}<div class="badge text-bg-warning">Demo invoice, not a real bill</div>{% endif %}
+<h1 class="h4">M/s. Venkateswara Earth Movers</h1><div>Dachepalli, Palnadu District</div>
+<div>Invoice {{ invoice.invoice_no }}, {{ invoice.issue_date.strftime("%d-%m-%Y") }}</div><div>{{ invoice.booking.customer.name }}, {{ invoice.booking.customer.phone }}</div>
+<table class="table"><tr><th>Description</th><th>Rate ₹</th><th>Amount ₹</th></tr>{% for i in invoice.items %}<tr><td>{{ i.description }}</td><td>{{ i.unit_price }}</td><td>{{ i.amount }}</td></tr>{% endfor %}</table>
+<div>Total ₹{{ invoice.total_amount }}, paid ₹{{ invoice.paid }}, balance ₹{{ invoice.balance }} <span class="pill pill-{{ invoice.status|replace(" ", "_") }}">{{ invoice.status }}</span>. GST not included.</div>
+{% for p in invoice.payments %}<div class="small">{{ p.payment_date }}: ₹{{ p.amount }} by {{ p.method.replace("_", " ") }} {{ p.reference or "" }}</div>{% endfor %}
+</div>
+<div class="d-print-none">
+<button class="btn btn-outline-secondary" onclick="window.print()">Print</button> <a class="btn btn-outline-secondary" href="{{ url_for('billing.pdf', invoice_id=invoice.id) }}">Download PDF</a>
+{% if invoice.balance > 0 %}<form method="post" class="panel mt-3">{{ form.csrf_token }}{% for f in form if f.name != "csrf_token" %}<div class="mb-2">{{ f.label(class="form-label") }}{{ f(class="form-control") }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}<button class="btn btn-teal">Record payment</button></form>{% endif %}
+</div>
+{% endblock %}

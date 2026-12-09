@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="h4">Dashboard</h1>
-<div class="row g-3 my-2">{% for label, value in stats.items() %}<div class="col-md-4"><div class="panel"><div>{{ label }}</div><div class="display-6">{{ value }}</div></div></div>{% endfor %}</div>
-<div class="panel"><h2 class="h6">Recently added customers</h2>
-{% for c in recent %}<div>{{ c.name }}{% if c.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</div>{% else %}<div>No customers yet. Add one from the Customers page.</div>{% endfor %}
-</div>
+{% if demo %}<div class="alert alert-warning">These figures include demo data.</div>{% endif %}
+<div class="row g-3 mb-3">{% for label, value in stats.items() %}<div class="col-6 col-md-3"><div class="panel stat s{{ loop.index0 % 4 }} h-100"><div class="small">{{ label }}</div><div class="h3">{{ value }}</div></div></div>{% endfor %}</div>
+<div class="row g-3 mb-3">{% for c in charts %}<div class="col-md-6"><div class="panel"><h2 class="h6">{{ c.title }}</h2><canvas id="c{{ loop.index0 }}"></canvas></div></div>{% endfor %}</div>
+<div class="panel"><h2 class="h6">Recently added customers</h2>{% for c in recent %}<div>{{ c.name }}</div>{% else %}<div>No customers yet.</div>{% endfor %}</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+{{ charts|tojson }}.forEach((c, i) => new Chart(document.getElementById("c" + i), {type: c.type, data: {labels: c.labels, datasets: [{label: c.title, data: c.values, backgroundColor: c.type === "doughnut" ? ["#a9c7f2", "#bfe8df"] : "#9bd6cd", borderColor: "#2a9d8f", borderRadius: 6}]}, options: {plugins: {legend: {display: c.type === "doughnut"}}}}));
+</script>
 {% endblock %}

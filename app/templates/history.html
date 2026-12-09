@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">{{ customer.name }}</h1><p>{{ customer.phone }} {{ customer.email or "" }} {{ customer.address or "" }}</p>
+<div class="panel mb-3"><h2 class="h6">Bookings</h2>{% for b in bookings %}<div>#{{ b.id }}: {{ b.room.name }}, {{ b.start_date }} to {{ b.expected_end_date }}, {{ b.status.replace("_", " ") }}</div>{% else %}<div>No bookings.</div>{% endfor %}</div>
+<div class="panel"><h2 class="h6">Billing and payments</h2>{% for i in invoices %}<div><a href="{{ url_for('billing.view', invoice_id=i.id) }}">{{ i.invoice_no }}</a>: total ₹{{ i.total_amount }}, paid ₹{{ i.paid }}, balance ₹{{ i.balance }}</div>{% else %}<div>No invoices.</div>{% endfor %}</div>
+{% endblock %}

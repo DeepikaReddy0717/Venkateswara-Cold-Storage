@@ -7,3 +7,4 @@ cryptography==44.0.0
 python-dotenv==1.0.1
 gunicorn==23.0.0
 pytest==8.3.4
+fpdf2==2.8.2

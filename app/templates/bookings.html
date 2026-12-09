@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h4">Bookings</h1><a class="btn btn-teal" href="{{ url_for('bookings.new') }}">Create booking</a></div>
+<input class="form-control mb-3" placeholder="Search customer, product or status" oninput="for (const r of document.querySelectorAll('tbody tr')) r.hidden = !r.textContent.toLowerCase().includes(this.value.toLowerCase())">
+<div class="panel table-responsive"><table class="table align-middle">
+<thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Room</th><th>Dates</th><th>Status</th><th></th></tr></thead>
+<tbody>
+{% for b in bookings %}
+<tr><td>{{ b.id }}</td><td>{{ b.customer.name }}</td><td>{% for i in b.items %}{{ i.product.name }}, {{ i.quantity }} t{% endfor %}</td><td>{{ b.room.name }}</td><td>{{ b.start_date }} to {{ b.expected_end_date }}</td><td><span class="pill pill-{{ b.status }}">{{ b.status.replace("_", " ") }}</span></td>
+<td class="text-nowrap">{% for action, label, state in [("confirm","Confirm",["pending"]),("checkin","Check in",["confirmed"]),("checkout","Check out",["checked_in"]),("cancel","Cancel booking",["pending","confirmed"])] if b.status in state %}<form class="d-inline" method="post" action="{{ url_for('bookings.move', booking_id=b.id, action=action) }}" onsubmit="return confirm('{{ label }}?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-secondary">{{ label }}</button></form> {% endfor %}</td></tr>
+{% else %}<tr><td colspan="7">No bookings yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

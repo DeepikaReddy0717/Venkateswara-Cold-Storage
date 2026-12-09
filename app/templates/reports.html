@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">Reports</h1>
+<form class="panel row g-2 mx-0 mb-3">
+<div class="col-md-3"><select class="form-select" name="kind">{% for k, t in titles.items() %}<option value="{{ k }}" {{ "selected" if k == kind }}>{{ t }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" type="date" name="start" value="{{ start or '' }}"></div>
+<div class="col-md-2"><input class="form-control" type="date" name="end" value="{{ end or '' }}"></div>
+<div class="col-md-5"><button class="btn btn-teal">Show</button> <button class="btn btn-outline-secondary" name="format" value="csv">CSV</button> <button class="btn btn-outline-secondary" name="format" value="pdf">PDF</button></div>
+</form>
+{% if kind in ["inventory", "capacity"] %}<p class="small">This report shows the current position, so dates do not apply.</p>{% endif %}
+<div class="panel table-responsive"><table class="table"><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>{% for row in rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ headers|length }}">No records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

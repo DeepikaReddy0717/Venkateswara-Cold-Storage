@@ -5,7 +5,7 @@
 <div class="panel table-responsive"><table class="table align-middle">
 <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Registered</th><th></th></tr>
 {% for c in page.items %}
-<tr><td>{{ c.id }}</td><td>{{ c.name }}{% if c.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</td><td>{{ c.phone }}</td><td>{{ c.email or "" }}</td><td>{{ c.address or "" }}</td><td>{{ c.registration_date }}</td>
+<tr><td>{{ c.id }}</td><td><a href="{{ url_for('customers.history', customer_id=c.id) }}">{{ c.name }}</a>{% if c.is_demo %} <span class="badge text-bg-warning">Demo</span>{% endif %}</td><td>{{ c.phone }}</td><td>{{ c.email or "" }}</td><td>{{ c.address or "" }}</td><td>{{ c.registration_date }}</td>
 <td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('customers.save', customer_id=c.id) }}">Edit</a>
 {% if current_user.role == "admin" %}<form class="d-inline" method="post" action="{{ url_for('customers.delete', customer_id=c.id) }}" onsubmit="return confirm('Delete this customer?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}</td></tr>
 {% else %}<tr><td colspan="7">No customers found.</td></tr>{% endfor %}

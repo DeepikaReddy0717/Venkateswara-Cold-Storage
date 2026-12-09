@@ -1,6 +1,44 @@
-body{background:#f5f9fb;color:#152a45}
-.top{background:#12294a}
-.top .nav-link{color:#cfeeea}
-.panel{background:#fff;border:1px solid #d9e6ec;border-radius:8px;padding:1.25rem}
-.btn-teal{background:#0f766e;color:#fff}
-.btn-teal:hover{background:#115e59;color:#fff}
+:root{--navy:#1f2b4d;--teal:#2a9d8f;--teal-dark:#21867a;--bg:#f4f7fb;--line:#e3e9f2;--muted:#6b7a99;--mint:#dff5f0;--sky:#e3f0fd;--lav:#ece9fb;--peach:#fdeee3;--rose:#fde8ec;--sun:#fff6d9}
+body{background:var(--bg);color:var(--navy);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.95rem}
+h1,.h4{font-weight:650;letter-spacing:-.01em}
+a{color:var(--teal-dark)}
+.shell{min-height:100vh}
+.min-w-0{min-width:0}
+.side{--bs-offcanvas-width:250px;--bs-offcanvas-bg:#fff;--bs-offcanvas-color:var(--navy);border-right:1px solid var(--line)}
+@media (min-width:992px){.side{width:250px;flex-shrink:0;background:#fff!important}}
+.brand{font-weight:700;font-size:1.05rem;padding:.25rem .75rem 1.25rem;color:var(--navy)}
+.brand::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--teal);margin-right:.5rem}
+.side-link{display:block;color:var(--muted);text-decoration:none;padding:.55rem .85rem;border-radius:10px;margin-bottom:.15rem;font-weight:500}
+.side-link:hover{background:var(--bg);color:var(--navy)}
+.side-link.active{background:var(--mint);color:var(--teal-dark);font-weight:600}
+.top{background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:10;color:var(--muted)}
+.top a{text-decoration:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.25rem;box-shadow:0 1px 2px rgba(31,43,77,.04),0 6px 18px rgba(31,43,77,.04)}
+.stat{border:0}
+.stat .small{color:var(--muted);font-weight:500}
+.stat .h3{font-weight:700;margin:0}
+.s0{background:var(--mint)}.s1{background:var(--sky)}.s2{background:var(--lav)}.s3{background:var(--peach)}
+.btn{border-radius:10px;font-weight:500}
+.btn-teal{background:var(--teal);color:#fff;border:0}
+.btn-teal:hover{background:var(--teal-dark);color:#fff}
+.btn-outline-secondary{border-color:var(--line);color:var(--navy)}
+.btn-outline-secondary:hover{background:var(--bg);color:var(--navy);border-color:var(--line)}
+.form-control,.form-select{border-radius:10px;border-color:var(--line);padding:.55rem .8rem}
+.form-control:focus,.form-select:focus{border-color:var(--teal);box-shadow:0 0 0 .2rem rgba(42,157,143,.15)}
+.form-label{font-weight:500;color:var(--muted);font-size:.85rem}
+.table{--bs-table-bg:transparent;margin:0}
+.table th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td{border-color:var(--line);vertical-align:middle}
+.table tbody tr:hover{background:#f9fbfe}
+.pill{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600;text-transform:capitalize;background:var(--lav);color:#5b4bb0}
+.pill-pending,.pill-warning,.pill-maintenance,.pill-partially_paid{background:var(--sun);color:#8a6a00}
+.pill-confirmed{background:var(--sky);color:#235a9f}
+.pill-checked_in,.pill-active,.pill-normal,.pill-paid{background:var(--mint);color:#0f6b60}
+.pill-checked_out{background:var(--lav);color:#5b4bb0}
+.pill-cancelled,.pill-critical,.pill-inactive{background:var(--rose);color:#a3263f}
+.alert{border:0;border-radius:12px}
+.toast{border:0;border-radius:12px}
+.auth-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center}
+.auth-card{width:100%;max-width:26rem;padding:2rem}
+.auth-card .sub{color:var(--muted);margin-bottom:1.25rem}
+@media print{body{background:#fff}.panel{box-shadow:none;border:0}}

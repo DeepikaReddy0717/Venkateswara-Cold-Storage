@@ -2,9 +2,9 @@
 
 Consultancy project for M/s. Venkateswara Earth Movers, Dachepalli (KLEF).
 
-Working scope: login, logout, password change, admin and staff roles, customer add, edit, delete and search, customer dashboard.
+Working scope: login, logout, password change, admin and staff roles, customer add, edit, delete and search, dashboard, categories, products, storage rooms, pricing, bookings, inventory, temperature, billing, reports, dashboard charts, customer history, staff management by admin.
 
-Not yet built: products, storage rooms, bookings, inventory, temperature, billing, reports.
+Not yet done: final design, migrations, full testing, deployment, consultancy documents.
 
 ## Run on Windows (Command Prompt)
 

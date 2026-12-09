@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4">Billing</h1>
+{% if unbilled %}<div class="panel mb-3"><h2 class="h6">Checked-out bookings awaiting invoice</h2>{% for b in unbilled %}<form class="d-flex justify-content-between mb-2" method="post" action="{{ url_for('billing.generate', booking_id=b.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><span>#{{ b.id }} {{ b.customer.name }}</span><button class="btn btn-sm btn-teal">Generate invoice</button></form>{% endfor %}</div>{% endif %}
+<div class="panel table-responsive"><table class="table"><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total ₹</th><th>Balance ₹</th><th>Status</th></tr>
+{% for i in invoices %}<tr><td><a href="{{ url_for('billing.view', invoice_id=i.id) }}">{{ i.invoice_no }}</a></td><td>{{ i.booking.customer.name }}</td><td>{{ i.issue_date }}</td><td>{{ i.total_amount }}</td><td>{{ i.balance }}</td><td><span class="pill pill-{{ i.status|replace(" ", "_") }}">{{ i.status }}</span></td></tr>{% else %}<tr><td colspan="6">No invoices yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

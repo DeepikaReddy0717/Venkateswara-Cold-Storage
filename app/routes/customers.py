@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 
 from ..extensions import db
 from ..forms import CustomerForm
-from ..models import Customer
+from ..models import Booking, Customer, Invoice
 
 bp = Blueprint("customers", __name__, url_prefix="/customers")
 
@@ -53,3 +53,12 @@ def delete(customer_id):
         db.session.rollback()
         flash("This customer has bookings and cannot be deleted", "danger")
     return redirect(url_for("customers.index"))
+
+
+@bp.get("/<int:customer_id>")
+@login_required
+def history(customer_id):
+    customer = db.get_or_404(Customer, customer_id)
+    bookings = Booking.query.filter_by(customer_id=customer.id).order_by(Booking.id.desc()).all()
+    invoices = Invoice.query.join(Booking).filter(Booking.customer_id == customer.id).all()
+    return render_template("history.html", customer=customer, bookings=bookings, invoices=invoices)

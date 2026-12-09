@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h4">Staff and users</h1><a class="btn btn-teal" href="{{ url_for('staff.new') }}">Add staff member</a></div>
+<div class="panel table-responsive"><table class="table">
+<thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Access</th><th></th></tr></thead>
+<tbody>
+{% for u in users %}<tr><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td><span class="pill pill-{{ 'active' if u.is_active else 'inactive' }}">{{ "active" if u.is_active else "disabled" }}</span></td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('staff.edit', user_id=u.id) }}">Edit or reset password</a>
+{% if u.id != current_user.id %}<form class="d-inline" method="post" action="{{ url_for('staff.toggle', user_id=u.id) }}" onsubmit="return confirm('Change access for this user?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-secondary">{{ "Disable" if u.is_active else "Enable" }}</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

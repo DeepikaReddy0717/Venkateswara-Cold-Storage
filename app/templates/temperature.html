@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+{% set colour = {"normal": "success", "warning": "warning", "critical": "danger"} %}
+<h1 class="h4">Temperature monitoring (manual readings)</h1>
+{% for a in alerts %}<div class="alert alert-{{ colour[a.severity] }} d-flex justify-content-between"><span>{{ a.severity|capitalize }}: {{ a.message }}</span>
+<form method="post" action="{{ url_for('temperature.resolve', alert_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-dark">Mark resolved</button></form></div>{% endfor %}
+<form method="post" class="panel row g-2 mx-0 mb-3">{{ form.csrf_token }}
+{% for f in form if f.name != "csrf_token" %}<div class="col-md-5">{{ f.label(class="form-label") }}{{ f(class="form-control") }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+<div class="col-md-2 align-self-end"><button class="btn btn-teal">Save reading</button></div></form>
+<div class="row g-3 mb-3">{% for room, r in latest %}<div class="col-md-4"><div class="panel"><a href="{{ url_for('temperature.index', room=room.id) }}">{{ room.name }}</a>
+{% if r %}<div class="h3">{{ r.temperature }} °C</div><span class="pill pill-{{ r.status }}">{{ r.status }}</span> <small>{{ r.recorded_at.strftime("%d-%m %H:%M") }}</small>{% else %}<div>No reading yet.</div>{% endif %}</div></div>{% endfor %}</div>
+<div class="panel mb-3"><canvas id="trend"></canvas></div>
+<div class="panel table-responsive"><table class="table"><tr><th>Time</th><th>Room</th><th>°C</th><th>Status</th><th>By</th></tr>
+{% for h in history %}<tr><td>{{ h.recorded_at.strftime("%d-%m-%Y %H:%M") }}</td><td>{{ h.room.name }}</td><td>{{ h.temperature }}</td><td><span class="pill pill-{{ h.status }}">{{ h.status }}</span></td><td>{{ h.user.full_name if h.user else "" }}</td></tr>{% else %}<tr><td colspan="5">No readings for this room.</td></tr>{% endfor %}
+</table></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+const data = {{ chart|tojson }};
+new Chart(document.getElementById("trend"), {type: "line", data: {labels: data.labels, datasets: [{label: "Temperature (°C), last 50 readings", data: data.values, borderColor: "#2a9d8f", backgroundColor: "#dff5f0", fill: true, tension: .3}]}});
+</script>
+{% endblock %}

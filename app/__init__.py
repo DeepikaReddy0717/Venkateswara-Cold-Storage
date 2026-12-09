@@ -21,13 +21,14 @@ def create_app(overrides=None):
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
 
-    from .routes import auth, customers, dashboard
-    for module in (auth, customers, dashboard):
+    from .routes import auth, billing, bookings, catalog, customers, dashboard, inventory, temperature, reports, staff
+    for module in (auth, billing, bookings, catalog, customers, dashboard, inventory, temperature, reports, staff):
         app.register_blueprint(module.bp)
 
     @login_manager.user_loader
     def load_user(user_id):
-        return db.session.get(User, int(user_id))
+        user = db.session.get(User, int(user_id))
+        return user if user and user.is_active else None
 
     @app.errorhandler(SQLAlchemyError)
     def database_error(error):
